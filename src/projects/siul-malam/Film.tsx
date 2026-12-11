@@ -43,7 +43,7 @@ const Sky: React.FC<{ f: number }> = ({ f }) => (
       })}
     </g>
     {/* moon with halo + craters, thin cloud crossing it */}
-    <circle cx={872} cy={292} r={185} fill="#b9c8f2" opacity={0.07} /><circle cx={872} cy={292} r={128} fill="#dfe8ff" opacity={0.09} /><circle cx={872} cy={292} r={92} fill="#dfe8ff" opacity={0.1} />
+    {[196,168,142,118,96].map((r,i)=><circle key={r} cx={872} cy={292} r={r} fill="#cdd9f7" opacity={0.032+i*0.012} />)}
     <circle cx={872} cy={292} r={63} fill="#eef1f8" />
     <g fill="#c9d2e6" opacity={0.8}>
       <circle cx={848} cy={272} r={11} /><circle cx={892} cy={308} r={8} /><circle cx={862} cy={322} r={6} /><circle cx={900} cy={268} r={5} />
@@ -257,13 +257,13 @@ const Street: React.FC<{ f: number; lampX?: number; flicker?: number; dark?: num
       {/* streetlamp: the one motivated light */}
       <g>
         <polygon points={`${lampX - 58},548 ${lampX - 400},${GROUND + 40} ${lampX + 290},${GROUND + 40}`} fill="url(#coneGrad)" opacity={glow} />
-        <ellipse cx={lampX - 58} cy={GROUND + 40} rx={345} ry={56} fill="#ffd98a" opacity={0.1 * glow} /><ellipse cx={lampX - 58} cy={GROUND + 40} rx={225} ry={38} fill="#ffd98a" opacity={0.13 * glow} />
+        <ellipse cx={lampX - 58} cy={GROUND + 40} rx={345} ry={56} fill="#ffd98a" opacity={0.06 * glow} /><ellipse cx={lampX - 58} cy={GROUND + 40} rx={225} ry={38} fill="#ffd98a" opacity={0.08 * glow} />
         <rect x={lampX - 8} y={548} width={16} height={GROUND - 548} fill="#05070f" />
         <rect x={lampX - 22} y={GROUND - 66} width={44} height={66} fill="#0a0f20" />
         <path d={`M${lampX},556 q0,-48 -58,-48`} stroke="#05070f" strokeWidth={14} fill="none" strokeLinecap="round" />
         <path d={`M ${lampX - 92},${500} L ${lampX - 24},${500} L ${lampX - 36},${534} L ${lampX - 80},${534} Z`} fill="#0a0f20" />
         <circle cx={lampX - 58} cy={540} r={23} fill="#ffe9b0" opacity={glow} />
-        <circle cx={lampX - 58} cy={540} r={84} fill="#ffe9b0" opacity={0.13 * glow} /><circle cx={lampX - 58} cy={540} r={52} fill="#ffe9b0" opacity={0.18 * glow} />
+        {[92,74,58,44].map((r,i)=><circle key={r} cx={lampX - 58} cy={540} r={r} fill="#ffe9b0" opacity={(0.05+i*0.045) * glow} />)}
       </g>
       <Dust f={f} />
       {/* foreground depth: dark foliage corners */}
